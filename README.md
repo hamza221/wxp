@@ -6,7 +6,7 @@ The Windows 95-inspired [portfolio](https://web.hamzamahjoubi.com) inspired the 
 
 ## Install locally with npm
 
-This package is **not published** to the npm registry. Create an installable archive from this checkout:
+The npm package name is **`@hamza221/wxp`**. It is configured for public publication but has **not been published** yet. Until the first release, create an installable archive from this checkout:
 
 ```sh
 npm install
@@ -16,7 +16,7 @@ npm pack
 In a consumer project, install the generated archive (adjust its path/version if necessary):
 
 ```sh
-npm install /absolute/path/to/checkout/wxp-0.1.0.tgz
+npm install /absolute/path/to/checkout/hamza221-wxp-0.1.0.tgz
 ```
 
 A local-directory install is also possible:
@@ -25,20 +25,20 @@ A local-directory install is also possible:
 npm install /absolute/path/to/checkout
 ```
 
-**Registry warning:** the unscoped name `wxp` is already occupied by an unrelated npm package. Do not install that registry package expecting this library. Use the archive or local-directory installation above; the installed local package is named `wxp`, so the imports below work. Public publication requires an available user-controlled scope and corresponding package/import updates; no scoped release has been published or chosen.
+**Registry warning:** the unscoped name `wxp` belongs to an unrelated package. After the first release, install this library with `npm install @hamza221/wxp`; until then, use the local archive or directory above.
 
 The package exports are:
 
 | Export | Purpose |
 | --- | --- |
-| `wxp` | ESM entry point; importing it registers `xp-*` elements in the browser |
-| `wxp/styles.css` | Component styles and shared tokens |
+| `@hamza221/wxp` | ESM entry point; importing it registers `xp-*` elements in the browser |
+| `@hamza221/wxp/styles.css` | Component styles and shared tokens |
 
 With a CSS-aware bundler such as Vite, import both in your application's browser entry module:
 
 ```js
-import 'wxp';
-import 'wxp/styles.css';
+import '@hamza221/wxp';
+import '@hamza221/wxp/styles.css';
 ```
 
 Wrap component markup in `.xp`:
@@ -56,6 +56,22 @@ Wrap component markup in `.xp`:
 The reset button above uses native form behavior; it does not require a custom event handler. Ordinary styled controls need only CSS. Interactive custom elements additionally require the ESM import. The component showcase supplies complete markup and each element's attributes, keyboard behavior, and bubbling custom-event details. Keep IDs unique when copying multiple examples.
 
 For a browser-only deployment without a bundler, copy the package's complete `src/` directory to a served asset directory, then link `styles.css` and load `index.js` with `<script type="module">` from that directory. Preserve relative module/CSS paths. Browsers do not resolve bare npm specifiers or JavaScript CSS imports by themselves. Import/register elements on the client, not while rendering on a server.
+
+## Publish to npm
+
+Publish from a clean checkout as the `hamza221` npm account (or an authorized package maintainer). The package is public, uses GPL-3.0-or-later, and includes its complete browser source and license notices.
+
+```sh
+npm login
+npm whoami
+npm ci
+npm run build
+npm publish --dry-run
+# Creates the public release; run only when ready:
+npm publish --access public
+```
+
+Complete npm's browser/2FA authorization when requested; never commit tokens. After publishing, confirm with `npm view @hamza221/wxp version` and update the website's unpublished notices. Subsequent releases require a new version because npm versions cannot be overwritten. GitHub Pages deployment does not publish to npm.
 
 ## Component scope
 

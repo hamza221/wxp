@@ -193,7 +193,7 @@ function codeBlock(parent, text, label = 'HTML', buttonLabel = 'Copy HTML') {
 function renderHome() {
   page.innerHTML = `<header class="page-heading"><p class="eyebrow">wxp documentation / Home</p><h1>wxp: Windows XP components for the web</h1><p>Native HTML controls, light-DOM custom elements and CSS inspired by the default blue Luna theme. Browse working examples and copy the markup into your own application.</p></header>
   <nav class="home-links" aria-label="Getting started"><strong>Start here:</strong> <a href="#installation">Installation guide</a> | <a id="browse-components">Component reference</a> | <a href="#research">Design notes</a> | <a href="#licensing">License</a></nav>
-  <div class="notice-box warning"><p><strong>Package information:</strong> this library is not published on npm. The public <code>wxp</code> package is unrelated; <a href="#installation">install from a local archive</a>. This project is free software under <a href="#licensing">GPL-3.0-or-later</a>.</p></div>
+  <div class="notice-box warning"><p><strong>Package information:</strong> <code>@hamza221/wxp</code> is configured for npm but not yet published; <a href="#installation">install from a local archive</a> for now. The unscoped <code>wxp</code> package is unrelated. This project is free software under <a href="#licensing">GPL-3.0-or-later</a>.</p></div>
   <section class="home-example"><h2>Try it: appearance settings</h2><p>Edit the display name, then choose Apply. Reset restores the form defaults.</p>
   <section class="hero-stage" aria-label="Interactive Luna appearance example">
     <div class="demo-window xp">
@@ -338,12 +338,12 @@ function renderComponent(entry) {
 function renderInstallation() {
   heading('Installation', 'Plain CSS and browser-native JavaScript modules. Use the library with a framework, without one, or with server-rendered HTML.', 'Getting started');
   const availability = node('div', 'notice-box');
-  availability.innerHTML = '<p><strong>Use the local package:</strong> <code>wxp</code> is already the name of an unrelated package on the public npm registry. Installing that registry package will not install this library. Use the tarball workflow below. Public distribution will require an available, project-controlled package name or scope; none has been selected.</p>';
+  availability.innerHTML = '<p><strong>Package: @hamza221/wxp.</strong> This scoped package is configured for public npm publication but has not been released yet. Use the local archive below until the first release; afterward, install with <code>npm install @hamza221/wxp</code>. The unscoped <code>wxp</code> registry package is unrelated.</p>';
   page.append(availability);
   const local = section('1. Install the local package', '<p>From the library checkout, create the distributable tarball. Install that file into your application. Replace the example paths with the paths on your machine.</p>');
-  codeBlock(local, 'cd /path/to/wxp-checkout\nnpm pack\n\ncd /path/to/your-app\nnpm install /path/to/wxp-checkout/wxp-0.1.0.tgz', 'Terminal · local package', 'Copy commands');
+  codeBlock(local, 'cd /path/to/wxp-checkout\nnpm pack\n\ncd /path/to/your-app\nnpm install /path/to/wxp-checkout/hamza221-wxp-0.1.0.tgz', 'Terminal · local package', 'Copy commands');
   const bundled = section('2. Import JavaScript and CSS', '<p>In a browser entry point processed by Vite or another bundler, import both package exports. The JavaScript import registers the <code>xp-*</code> custom elements; the stylesheet supplies the Luna appearance.</p>');
-  codeBlock(bundled, "import 'wxp';\nimport 'wxp/styles.css';", 'JavaScript · bundler entry', 'Copy JavaScript');
+  codeBlock(bundled, "import '@hamza221/wxp';\nimport '@hamza221/wxp/styles.css';", 'JavaScript · bundler entry', 'Copy JavaScript');
   const markup = section('3. Wrap your markup', '<p>The <code>.xp</code> wrapper scopes control styling; explicit classes such as <code>.xp-button</code> and <code>.xp-input</code> select the native controls to theme. Keep the wrapper around the components you want to theme, not necessarily your entire app. Use native labels, form attributes, and HTML semantics as usual.</p>');
   codeBlock(markup, '<div class="xp">\n  <label for="account-name">Account name</label>\n  <input class="xp-input" id="account-name" name="accountName" type="text" value="Administrator">\n  <button class="xp-button" type="button">OK</button>\n</div>');
   const browser = section('Browser ESM without a build', '<p>Copy the complete <code>src/</code> directory from the repository or extracted npm tarball next to your HTML file. Keep the directory structure intact: the entry points import sibling modules and stylesheets. Serve the directory over HTTP with any static server; do not open it through <code>file://</code>.</p>');

@@ -1,5 +1,5 @@
 {
-  "name": "wxp",
+  "name": "@hamza221/wxp",
   "version": "0.1.0",
   "description": "Framework-independent Windows XP Luna web components",
   "type": "module",
