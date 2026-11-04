@@ -72,6 +72,8 @@ npm run dev
 
 For a production site build, use `npm run build`; `npm run preview` serves that build locally. Vite is a development dependency, not a consumer runtime dependency.
 
+The demo is hosted at [hamza221.github.io/wxp](https://hamza221.github.io/wxp/). Pushes to `main` build and deploy it through `.github/workflows/pages.yml`. The Vite configuration uses `/wxp/` as the asset base in GitHub Actions while local development stays at `/`.
+
 The documentation is presented inside an **Internet Explorer 6-inspired Windows XP frame**: blue Luna caption, compact menu and toolbar bands, address field, Favorites pane, and bottom status bar. The page itself uses an early-2000s documentation layout with linked component indexes, compact headings, and live examples. Favorites and page content scroll independently; on narrow screens Favorites becomes a dismissible drawer. This is a modern-browser presentation, not an IE6 emulator or a pixel-identical reproduction.
 
 The band arrangement is informed by Microsoft's [Internet Explorer toolbar reference](https://learn.microsoft.com/en-us/windows/win32/controls/cc-faq-ietoolbar). Browser decoration and folder shapes use CSS and original drawings, not bundled Microsoft artwork. The same 43 component demos, source-copy controls, installation guide, and license texts remain available.
