@@ -1,0 +1,43 @@
+wxp — third-party notices
+
+New project code is licensed GPL-3.0-or-later; see COPYING and LICENSE.
+Third-party material retains its applicable original notice below.
+
+XP.css
+Source: https://github.com/botoxparty/XP.css
+License source: https://github.com/botoxparty/XP.css/blob/main/LICENSE
+
+XP.css is a secondary visual implementation reference. The Luna button
+background colors and shadow sequences in src/base.css are adapted from
+themes/XP/_buttons.scss in XP.css. Its forms, group-box, and progress-bar
+styles also informed visual research; no XP.css SVG or font assets are
+included. The following MIT notice is retained for adapted portions; it
+does not relicense the entire project under MIT.
+
+Copyright 2020 Adam Hammad, Jordan Scales
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Microsoft Windows references and asset boundaries
+
+Windows, Windows XP, Tahoma, and Trebuchet MS are names used to identify
+the compatibility/visual reference. No Microsoft affiliation or endorsement
+is claimed. Original Microsoft Windows icons, fonts, wallpaper, extracted
+theme bitmaps, and .msstyles resources are not shipped by this project.
+Font-family declarations request locally installed fonts and provide
+fallbacks; they do not include or grant rights to font files.
+
+The repository https://github.com/trapd00r/win95-winxp_icons was consulted
+as a reference only. Its README describes icons shipped with Windows.
+Inspection of its README and root listing did not establish a blanket
+redistribution license for the Microsoft originals. None of those icon
+files is included. Public repository availability does not establish
+ownership or redistribution permission.
+
+Microsoft documentation and the mirrored historical Windows XP Visual
+Guidelines are research references, not bundled licensed artwork. See
+docs/research.md in the source repository for source URLs and limitations.

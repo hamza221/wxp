@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0054e3" />
+    <meta name="description" content="Framework-independent Windows XP Luna components. Browse live examples, HTML usage, and accessible component APIs." />
+    <title>wxp — Windows XP Luna components</title>
+    <link rel="stylesheet" href="/docs/site.css" />
+    <link rel="stylesheet" href="/docs/ie-chrome.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <!-- Original, GPL-licensed drawings: no Microsoft image assets. -->
+    <svg class="ie-icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="ie-green" x2="0" y2="1"><stop stop-color="#b6e58e"/><stop offset=".45" stop-color="#65b246"/><stop offset="1" stop-color="#287a22"/></linearGradient>
+        <linearGradient id="ie-gold" x2="0" y2="1"><stop stop-color="#fff8a1"/><stop offset="1" stop-color="#e7a526"/></linearGradient>
+        <linearGradient id="ie-blue" x2="0" y2="1"><stop stop-color="#c2ecff"/><stop offset="1" stop-color="#318ac9"/></linearGradient>
+        <symbol id="ie-icon-back" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#ie-green)" stroke="#397a2c"/><path d="M12 5.5 5.5 12l6.5 6.5v-4.2h6v-4.6h-6Z" fill="#fff" stroke="#eef9df" stroke-width=".6"/><path d="M5 5.5A9 9 0 0 1 19 6" fill="none" stroke="#fff" opacity=".65"/></symbol>
+        <symbol id="ie-icon-forward" viewBox="0 0 24 24"><use href="#ie-icon-back" transform="translate(24 0) scale(-1 1)"/></symbol>
+        <symbol id="ie-icon-page" viewBox="0 0 24 24"><path d="M5 1.5h10l4 4v17H5Z" fill="#fffef5" stroke="#7391a6"/><path d="M15 1.5v5h4M8 9h8M8 12h8M8 15h5" fill="none" stroke="#b6c9d6"/></symbol>
+        <symbol id="ie-icon-stop" viewBox="0 0 24 24"><use href="#ie-icon-page"/><path d="m8 9 9 10m0-10L8 19" stroke="#be2d22" stroke-width="3.5"/><path d="m8 8.5 9 10m0-10L8 18.5" stroke="#ed6a55" stroke-width="1"/></symbol>
+        <symbol id="ie-icon-refresh" viewBox="0 0 24 24"><use href="#ie-icon-page"/><path d="M17 11a5.5 5.5 0 0 0-9.5-1M7 15a5.5 5.5 0 0 0 9.5 1" fill="none" stroke="#44983a" stroke-width="2.7"/><path d="m6 6 1 6 5-2m6 10-1-6-5 2" fill="#44983a"/></symbol>
+        <symbol id="ie-icon-home" viewBox="0 0 24 24"><path d="M5 10h14v12H5Z" fill="#fff6d6" stroke="#8b947e"/><path d="M3 11 12 2l10 9-2 2-8-7-7 7Z" fill="#c96844" stroke="#8e563d"/><path d="M16 3h3v5" fill="#c59673" stroke="#8e563d"/><path d="M10 15h5v7h-5Z" fill="#779fc6" stroke="#52718e"/><path d="M6.5 14h2v3h-2" fill="#b4def4"/></symbol>
+        <symbol id="ie-icon-search" viewBox="0 0 24 24"><path d="m14.5 15 6.5 6.5" stroke="#76562f" stroke-width="5"/><path d="m15 15 6 6" stroke="#d2ac6c" stroke-width="2"/><circle cx="9.5" cy="9.5" r="7" fill="url(#ie-blue)" stroke="#69889d" stroke-width="1.5"/><path d="M5 9a4.5 4.5 0 0 1 4.5-4.5" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+        <symbol id="ie-icon-favorites" viewBox="0 0 24 24"><path d="m12 1 3.3 7 7.7 1.1-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6L1 9.1 8.7 8Z" fill="url(#ie-gold)" stroke="#b88b24"/><path d="m12 4 2.3 5.5 6 1-6 1-2.3 6-1-6-5.5-1 5.5-1Z" fill="#fff4a5" opacity=".6"/></symbol>
+        <symbol id="ie-icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#ie-blue)" stroke="#3672a2"/><path d="M3 9h18M3 15h18M12 2c-7 5-7 15 0 20 7-5 7-15 0-20Z" fill="none" stroke="#558f9e"/><path d="m6 5 4-1 2 3-4 4-3-1m14 3-4-2-3 4 3 5" fill="#72ac5c" stroke="#5e9854"/><path d="M5 7a8 8 0 0 1 8-3" fill="none" stroke="#fff" opacity=".7"/></symbol>
+        <symbol id="ie-icon-link" viewBox="0 0 24 24"><use href="#ie-icon-page"/><path d="m7 17 4-5 4 3 3-4" fill="none" stroke="#3687bf" stroke-width="2"/><path d="M6 4h7" stroke="#5b94c4" stroke-width="2"/></symbol>
+      </defs>
+    </svg>
+    <div class="ie-window">
+      <header class="ie-chrome">
+        <div class="ie-titlebar">
+          <svg class="ie-title-icon" aria-hidden="true"><use href="#ie-icon-globe"/></svg>
+          <span id="ie-window-caption">wxp — Windows XP Luna components - Internet Explorer</span>
+          <div class="ie-caption-controls">
+            <button class="ie-caption-button ie-minimize" type="button" aria-label="Minimize unavailable" title="Minimize is unavailable inside a web page" disabled><span aria-hidden="true"></span></button>
+            <button class="ie-caption-button ie-maximize" type="button" aria-label="Restore window" title="Restore window" aria-pressed="false"><span aria-hidden="true"></span></button>
+            <button class="ie-caption-button ie-close" type="button" aria-label="Close unavailable" title="Close this page with your browser's tab controls" disabled><span aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="ie-menu-band">
+          <div class="ie-menubar" role="menubar" aria-label="Internet Explorer menu">
+            <div class="ie-menu"><button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="ie-menu-file" tabindex="0" data-accesskey="f"><u>F</u>ile</button><div class="ie-menu-popup" id="ie-menu-file" role="menu" aria-label="File" hidden><button type="button" role="menuitem" tabindex="-1" data-command="address">Open address…<span>Alt+D</span></button><button type="button" role="menuitem" tabindex="-1" data-command="print">Print…</button></div></div>
+            <div class="ie-menu"><button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="ie-menu-edit" tabindex="-1" data-accesskey="e"><u>E</u>dit</button><div class="ie-menu-popup" id="ie-menu-edit" role="menu" aria-label="Edit" hidden><button type="button" role="menuitem" tabindex="-1" data-command="select-all" disabled>Select All</button><button type="button" role="menuitem" tabindex="-1" data-command="search">Find a component…</button></div></div>
+            <div class="ie-menu"><button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="ie-menu-view" tabindex="-1" data-accesskey="v"><u>V</u>iew</button><div class="ie-menu-popup" id="ie-menu-view" role="menu" aria-label="View" hidden><button type="button" role="menuitemcheckbox" aria-checked="true" tabindex="-1" data-command="favorites">Explorer Bar: Favorites</button><div role="separator"></div><button type="button" role="menuitem" tabindex="-1" data-command="text-larger">Text Size: Larger</button><button type="button" role="menuitem" tabindex="-1" data-command="text-normal">Text Size: Medium</button><button type="button" role="menuitem" tabindex="-1" data-command="text-smaller">Text Size: Smaller</button><div role="separator"></div><button type="button" role="menuitem" tabindex="-1" data-command="refresh">Refresh</button></div></div>
+            <div class="ie-menu"><button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="ie-menu-favorites" tabindex="-1" data-accesskey="a">F<u>a</u>vorites</button><div class="ie-menu-popup" id="ie-menu-favorites" role="menu" aria-label="Favorites" hidden><a role="menuitem" tabindex="-1" href="#home">wxp component catalog</a><a role="menuitem" tabindex="-1" href="#installation">Installation</a><a role="menuitem" tabindex="-1" href="#research">Design &amp; research</a><a role="menuitem" tabindex="-1" href="#licensing">License &amp; attribution</a></div></div>
+            <div class="ie-menu"><button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="ie-menu-tools" tabindex="-1" data-accesskey="t"><u>T</u>ools</button><div class="ie-menu-popup" id="ie-menu-tools" role="menu" aria-label="Tools" hidden><button type="button" role="menuitem" tabindex="-1" data-command="search">Search component catalog…</button><button type="button" role="menuitem" tabindex="-1" data-command="address">Edit local address…</button></div></div>
+            <div class="ie-menu"><button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" aria-controls="ie-menu-help" tabindex="-1" data-accesskey="h"><u>H</u>elp</button><div class="ie-menu-popup" id="ie-menu-help" role="menu" aria-label="Help" hidden><a role="menuitem" tabindex="-1" href="#installation">Getting started</a><a role="menuitem" tabindex="-1" href="#research">Windows XP design references</a><div role="separator"></div><a role="menuitem" tabindex="-1" href="#licensing">About wxp / licensing</a></div></div>
+          </div>
+          <a class="ie-brand-tile" href="#home" aria-label="wxp home"><svg aria-hidden="true"><use href="#ie-icon-globe"/></svg></a>
+        </div>
+        <div class="ie-standard-toolbar ie-band" role="toolbar" aria-label="Standard buttons">
+          <button class="ie-tool ie-back" type="button" data-command="back" title="Back within this catalog" disabled><svg aria-hidden="true"><use href="#ie-icon-back"/></svg><span>Back</span></button>
+          <button class="ie-tool ie-icon-only" type="button" data-command="forward" aria-label="Forward" title="Forward within this catalog" disabled><svg aria-hidden="true"><use href="#ie-icon-forward"/></svg></button>
+          <span class="ie-toolbar-divider" aria-hidden="true"></span>
+          <button class="ie-tool ie-icon-only" type="button" aria-label="Stop" title="Done — no page is loading" disabled><svg aria-hidden="true"><use href="#ie-icon-stop"/></svg></button>
+          <button class="ie-tool ie-icon-only" type="button" data-command="refresh" aria-label="Refresh" title="Refresh current page"><svg aria-hidden="true"><use href="#ie-icon-refresh"/></svg></button>
+          <button class="ie-tool ie-icon-only" type="button" data-command="home" aria-label="Home" title="wxp home"><svg aria-hidden="true"><use href="#ie-icon-home"/></svg></button>
+          <span class="ie-toolbar-divider" aria-hidden="true"></span>
+          <button class="ie-tool" type="button" data-command="search" title="Search the component catalog"><svg aria-hidden="true"><use href="#ie-icon-search"/></svg><span>Search</span></button>
+          <button class="ie-tool sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar" title="Show or hide Favorites"><svg aria-hidden="true"><use href="#ie-icon-favorites"/></svg><span>Favorites</span></button>
+        </div>
+        <div class="ie-address-links-band">
+          <form class="ie-address-band ie-band" aria-label="Open a catalog address">
+            <label for="ie-address"><u>A</u>ddress</label>
+            <div class="ie-address-field"><svg aria-hidden="true"><use href="#ie-icon-link"/></svg><input id="ie-address" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="ie-address-error" aria-label="Address (this catalog only)" /></div>
+            <button class="ie-go" type="submit" title="Go to local catalog address"><svg aria-hidden="true"><use href="#ie-icon-forward"/></svg><span>Go</span></button>
+          </form>
+          <nav class="ie-links-band ie-band toolbar-links" aria-label="Links"><span class="ie-links-label">Links</span><a href="#home"><svg aria-hidden="true"><use href="#ie-icon-link"/></svg>Overview</a><a href="#installation"><svg aria-hidden="true"><use href="#ie-icon-link"/></svg>Installation</a><a href="#research"><svg aria-hidden="true"><use href="#ie-icon-link"/></svg>Research</a><a href="https://github.com/hamza221/wxp" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ie-icon-link"/></svg>GitHub</a></nav>
+        </div>
+        <p id="ie-address-error" class="ie-address-error" role="alert" hidden></p>
+      </header>
+    <div class="site-layout">
+      <button class="drawer-backdrop" type="button" aria-label="Close navigation" hidden></button>
+      <aside class="sidebar" id="sidebar" aria-label="Documentation sidebar">
+        <div class="favorites-heading"><strong>Favorites</strong><button type="button" class="favorites-close" aria-label="Close Favorites" title="Close Favorites">×</button></div>
+        <label class="search-label" for="component-search">Find a component</label>
+        <div class="search-box"><span aria-hidden="true">⌕</span><input id="component-search" type="search" placeholder="Search components…" autocomplete="off" aria-controls="component-nav" /><kbd aria-hidden="true">/</kbd></div>
+        <nav class="guide-nav" aria-label="Getting started"><h2>Getting started</h2><a href="#home">Overview</a><a href="#installation">Installation</a><a href="#research">Design & research</a><a href="#licensing">License & attribution</a></nav>
+        <nav id="component-nav" aria-label="Components"></nav>
+        <p class="search-status" role="status" aria-live="polite"></p>
+        <div class="sidebar-foot"><span class="status-dot" aria-hidden="true"></span> Vanilla JavaScript + CSS<span>Light DOM · open source</span></div>
+      </aside>
+      <main id="main-content" tabindex="-1">
+        <div class="breadcrumb"><a href="#home">wxp</a><span aria-hidden="true">›</span><span id="breadcrumb-current">Overview</span></div>
+        <div id="page"><section class="intro"><p class="eyebrow">Default blue. Native HTML. Open source.</p><h1>Windows XP.<br /><span>Component by component.</span></h1><p class="lead">A framework-independent component library inspired by Windows XP’s default blue Luna theme. Native HTML controls, light-DOM custom elements, and plain CSS.</p></section><div class="boot-note">Live component documentation uses JavaScript. The source library is distributed under GPL-3.0-or-later.</div></div>
+        <footer class="site-footer"><span>wxp / Windows XP Luna components</span><a href="#licensing">Free software · GPL-3.0-or-later</a></footer>
+      </main>
+    </div>
+      <footer class="ie-statusbar" aria-label="Browser status"><div class="ie-status-message"><svg aria-hidden="true"><use href="#ie-icon-link"/></svg><span id="ie-status-text" role="status">Done</span></div><div class="ie-security-zone"><svg aria-hidden="true"><use href="#ie-icon-globe"/></svg><span id="ie-zone">Internet</span></div><span class="ie-size-grip" aria-hidden="true"></span></footer>
+    </div>
+    <noscript><p class="noscript-message">Enable JavaScript to browse the interactive component catalog. The CSS library itself works without JavaScript; interactive custom elements require it.</p></noscript>
+    <script type="module" src="/docs/app.js"></script>
+    <script type="module" src="/docs/ie-chrome.js"></script>
+  </body>
+</html>

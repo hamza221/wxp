@@ -1,0 +1,12 @@
+{
+  "name": "wxp",
+  "version": "0.1.0",
+  "description": "Framework-independent Windows XP Luna web components",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "files": ["src", "docs/research.md", "LICENSE", "COPYING", "THIRD_PARTY_NOTICES", "README.md"],
+  "exports": {".": "./src/index.js", "./styles.css": "./src/styles.css"},
+  "sideEffects": ["./src/**/*.js", "./src/**/*.css"],
+  "scripts": {"dev": "vite --host 127.0.0.1", "build": "vite build", "preview": "vite preview --host 127.0.0.1"},
+  "devDependencies": {"vite": "^7.2.2"}
+}

@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+const swatch = (color) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="2" fill="${color}" stroke="#333"/></svg>`)}`;
+const common = [
+  { name: 'name / disabled / label', description: 'Native submitted field name, disabled state, and accessible control label. Place the element inside a form; no form-associated custom-element support is required.' },
+  { name: 'value / focus() / reset()', description: 'Read or assign the current value; focus the editable control; restore its initial value. Programmatic value changes do not replace the reset baseline or emit xp-change. A reset button or form.reset() restores the initial value after native reset processing settles; canceling the reset event preserves edits.' },
+  { name: 'xp-change', description: 'Bubbling CustomEvent after user changes, with detail: { value }. Native inputs also retain their native input/change events.' },
+];
+
+export default [
+  {
+    id: 'hotkey', title: 'Hotkey input',
+    description: 'A keyboard shortcut capture field with modifier names, native form submission, and normal Tab navigation.',
+    markup: `<form class="xp"><xp-hotkey name="shortcut" label="Application shortcut" value="Ctrl+Alt+K"></xp-hotkey> <button type="reset">Reset</button><p>Press a key combination. Backspace or Delete clears it; Tab and Shift+Tab move focus.</p></form>`,
+    usage: `<xp-hotkey name="shortcut" label="Application shortcut" value="Ctrl+Alt+K"></xp-hotkey>`,
+    api: [...common, { name: 'value / required', description: 'String such as Ctrl+Shift+K; required uses native input validation. Modifier-only presses do not commit a shortcut. Browser- or OS-reserved shortcuts cannot reliably be intercepted.' }],
+  },
+  {
+    id: 'ip-address', title: 'IP address input',
+    description: 'Four independently editable IPv4 octets with range validation, whole-address paste, and a single canonical submitted value.',
+    markup: `<form class="xp"><xp-ip-address name="address" label="IPv4 address" value="192.168.0.1" required></xp-ip-address> <button type="reset">Reset</button><p>Use the period key or Left/Right at an octet boundary to move between fields. Up/Down adjusts an octet.</p></form>`,
+    usage: `<xp-ip-address name="address" label="IPv4 address" value="192.168.0.1" required></xp-ip-address>`,
+    api: [...common,
+      { name: 'value / required', description: 'Empty string or four decimal octets in 0–255. The getter normalizes leading zeros and returns an empty string for incomplete input. Invalid nonempty assignments throw TypeError. Partial addresses block native form submission; required also rejects an entirely empty address.' },
+      { name: 'Keyboard / paste', description: 'Tab remains native. Period advances; Left/Right cross field boundaries; Backspace in an empty field moves backward. Up/Down clamps to 0–255. Pasting a valid full address fills all four fields; an invalid full-address paste leaves them unchanged.' },
+      { name: 'xp-invalid', description: 'Bubbling CustomEvent for a rejected dotted paste: detail { value, reason }.' },
+    ],
+  },
+  {
+    id: 'image-combobox', title: 'Image combo box (ComboBoxEx)',
+    description: 'Caller-supplied images in an accessible image-choice popup, backed by a native select for form submission. These example swatches are original SVG shapes, not operating-system assets.',
+    markup: `<form class="xp"><xp-image-combobox name="category" label="Category"><option value="documents" data-image="${swatch('#f2cc54')}">Documents</option><option value="pictures" data-image="${swatch('#72aa60')}">Pictures</option><option value="music" data-image="${swatch('#6b9cdb')}">Music</option><option value="unavailable" disabled>Unavailable</option></xp-image-combobox> <button type="reset">Reset</button></form>`,
+    usage: `<xp-image-combobox name="folder" label="Folder"><option value="documents" data-image="/your-images/folder.svg">Documents</option><option value="pictures" data-image="/your-images/picture.svg">Pictures</option></xp-image-combobox>`,
+    api: [...common,
+      { name: 'option / data-image / required', description: 'Provide native option elements (optionally grouped with optgroup), selected and disabled states, and optional data-image URLs. An initial host value overrides selected options and becomes the reset baseline. Images are decorative beside the option text; callers own image licensing. required validates the underlying select.' },
+      { name: 'Keyboard / open(boolean)', description: 'Space/Enter toggles the dropdown. Up/Down, Home/End, or a printable initial selects an available choice; Escape closes, Tab closes and continues normal navigation. open(true/false) controls popup visibility.' },
+    ],
+  },
+  {
+    id: 'listbox', title: 'List box',
+    description: 'Native single- and multiple-selection lists with platform keyboard navigation, range selection, type-ahead, and repeated form values for multiple selections.',
+    markup: `<form class="xp"><div style="display:flex;gap:16px;flex-wrap:wrap"><xp-listbox name="view" label="View mode" size="4"><option value="icons">Icons</option><option value="list" selected>List</option><option value="details">Details</option><option disabled>Unavailable</option></xp-listbox><xp-listbox name="columns" label="Visible columns" multiple size="4"><option value="name" selected>Name</option><option value="size" selected>Size</option><option value="type">Type</option><option value="date">Modified</option></xp-listbox></div><p>Use Shift for ranges and your platform's Ctrl/Command modifier for separate selections.</p><button type="reset">Reset</button></form>`,
+    usage: `<xp-listbox name="columns" label="Visible columns" multiple size="4"><option value="name" selected>Name</option><option value="size">Size</option></xp-listbox>`,
+    api: [...common,
+      { name: 'multiple / size / required', description: 'Native multiple selection, visible row count (minimum 2, default 5), and native required selection validation. Options and optgroups retain native semantics.' },
+      { name: 'value', description: 'A string for single selection, or an array of selected strings when multiple is present. Set an array to select multiple options. An initial host value overrides selected options and becomes the reset baseline. FormData.getAll(name) returns each selected native value.' },
+    ],
+  },
+  {
+    id: 'rich-edit', title: 'Rich edit',
+    description: 'An accessible multiline text editor with Bold, Italic, and Underline controls, selection-preserving toolbar actions, and plain-text native form submission.',
+    markup: `<form class="xp"><xp-rich-edit name="notes" label="Document notes">Select some text and choose Bold, Italic, or Underline. You can also use the browser's editing shortcuts.</xp-rich-edit><p>Paste and drop import plain text only; HTML is never imported.</p><button type="reset">Reset</button></form>`,
+    usage: `<xp-rich-edit name="notes" label="Document notes">Editable starting text.</xp-rich-edit>`,
+    api: [...common,
+      { name: 'value / html', description: 'value is plain text for reading, assignment, and form submission. Assigning value replaces formatting safely through textContent. html is a read-only view of the editor-generated markup; there is deliberately no HTML setter. Initial child content is converted to plain text.' },
+      { name: "format('bold' | 'italic' | 'underline')", description: 'Formats the current editor selection, using the browser editing engine to preserve native editing and undo behavior. Toolbar buttons expose their pressed state. Implementation uses the widely supported legacy execCommand editing API.' },
+      { name: 'insertText(text)', description: 'Inserts plain text at the editor caret. Paste and drop use this same text-only path. disabled prevents editing and toolbar actions.' },
+    ],
+  },
+  {
+    id: 'time-picker', title: 'Time picker',
+    description: 'A compact 24-hour time control composed of native hour, minute, and second spinners with a single HH:MM:SS submitted value.',
+    markup: `<form class="xp"><xp-time-picker name="alarm" label="Alarm time" value="09:30:00"></xp-time-picker> <button type="reset">Reset</button><p>Up/Down uses each native spinner; Left/Right or colon moves between segments.</p></form>`,
+    usage: `<xp-time-picker name="alarm" label="Alarm time" value="09:30:00"></xp-time-picker>`,
+    api: [...common,
+      { name: 'value', description: 'HH:MM:SS string; defaults to 00:00:00. Hours range 0–23 and minutes/seconds 0–59. Invalid assignments throw TypeError. Temporarily invalid input blocks native submission, and committed edits clamp to valid integer ranges.' },
+      { name: 'Keyboard', description: 'Up/Down adjusts the native number spinner. Left/Right and colon navigate segments. Tab and Shift+Tab retain native navigation. All three segments are required.' },
+    ],
+  },
+  {
+    id: 'property-sheet', title: 'Property sheet',
+    description: 'Tabbed settings with real Apply, OK, and Cancel transactions: Apply captures the edited state; Cancel restores the most recently applied values, selections, checkboxes, and rich-text formatting.',
+    markup: `<xp-property-sheet class="xp" label="Document properties"><section data-title="General"><p><label>Document name <input name="documentName" value="Untitled" required></label></p><p><label><input type="checkbox" name="readOnly" value="yes"> Read-only</label></p><xp-hotkey name="shortcut" label="Document shortcut" value="Ctrl+Alt+D"></xp-hotkey></section><section data-title="Details"><p><label>Priority <select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></label></p><xp-rich-edit name="description" label="Document description">Document details.</xp-rich-edit></section></xp-property-sheet>`,
+    usage: `<xp-property-sheet label="Properties"><section data-title="General"><label>Name <input name="title" value="Untitled"></label></section><section data-title="Options"><label><input type="checkbox" name="enabled" value="yes"> Enabled</label></section></xp-property-sheet>`,
+    api: [
+      { name: 'Children / label / disabled', description: 'Each direct child with data-title becomes a tab panel. label names the tablist. disabled disables tab/action buttons and makes panels inert. Use unique names for settings; duplicate names are collected into arrays.' },
+      { name: 'select(index, focus = false)', description: 'Activate a zero-based tab index. Arrow Left/Right and Home/End move between tabs with roving keyboard focus.' },
+      { name: 'value / dirty', description: 'Read-only value object of named settings, excluding unchecked checkboxes/radios and disabled controls. dirty indicates edits since the last Apply or Cancel; Apply is enabled after user edits.' },
+      { name: 'apply() / ok() / cancel() / reset()', description: 'apply() validates native fields, activates a panel containing invalid input, and captures a new rollback baseline on success (returns boolean). ok() applies then emits xp-ok. cancel() restores the latest baseline. reset() uses cancel(); an enclosing form reset restores that same baseline after native fields and child controls finish resetting. A canceled form reset preserves edits. Neither OK nor Cancel removes or hides the host; applications choose how to close their surrounding window.' },
+      { name: 'xp-apply / xp-ok / xp-cancel', description: 'Bubbling CustomEvents with detail { values }, the current named-value object. xp-ok follows xp-apply on successful OK. No events are emitted for failed validation.' },
+    ],
+  },
+];

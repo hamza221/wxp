@@ -1,0 +1,6 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+@import './base.css';
+@import './navigation.css';
+@import './shell.css';
+@import './extended-layout.css';
+@import './extended-forms.css';
